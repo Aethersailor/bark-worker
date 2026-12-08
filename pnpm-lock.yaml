@@ -7,12 +7,12 @@ settings:
 catalogs:
   default:
     undici:
-      specifier: ^7.30.3
-      version: 7.30.3
+      specifier: ^7.30.5
+      version: 7.30.5
 
 overrides:
   sharp: ^0.35.5
-  undici@7: ^7.30.3
+  undici@7: ^7.30.5
 
 importers:
 
@@ -23,8 +23,8 @@ importers:
         version: 4.13.23
     devDependencies:
       '@cloudflare/workers-types':
-        specifier: ^5.20261202.1
-        version: 5.20261202.1
+        specifier: ^5.20261203.1
+        version: 5.20261203.1
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -33,10 +33,10 @@ importers:
         version: 7.0.2
       undici:
         specifier: 'catalog:'
-        version: 7.30.3
+        version: 7.30.5
       wrangler:
         specifier: ^4.171.0
-        version: 4.171.0(@cloudflare/workers-types@5.20261202.1)(@types/node@26.6.11)
+        version: 4.171.0(@cloudflare/workers-types@5.20261203.1)(@types/node@26.6.11)
 
 packages:
 
@@ -83,8 +83,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@cloudflare/workers-types@5.20261202.1':
-    resolution: {integrity: sha512-bFux97sAXO2i2mECH8YoFmL2b4TH3+wDXL/4NWUNzLIKZr7SAVmcGUUHeuzPuZ1h9GiBxpQgguXuvFCJ2HvI6w==}
+  '@cloudflare/workers-types@5.20261203.1':
+    resolution: {integrity: sha512-eGUKXCBOnUGtTbDp+9KgyGOjVsJzxA3tRVUOy9NPgrBc7r/uI8PVXwigRgO9jVXFlY2lp9UWpyIQKj0pT7wkmQ==}
 
   '@cloudflare/workers-utils@0.61.0':
     resolution: {integrity: sha512-xJaWBTrLAn/umnvegxIrGemY8wUnKQecmHlPKOcvOHMiLrpKklipTK1XbOk2Qzivpx5yZsiDIjAv9uU8TTIJ6Q==}
@@ -790,8 +790,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@7.30.3:
-    resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   unenv@2.0.0-rc.24:
@@ -865,14 +865,14 @@ snapshots:
   '@cloudflare/workerd-windows-64@1.20261201.1':
     optional: true
 
-  '@cloudflare/workers-types@5.20261202.1': {}
+  '@cloudflare/workers-types@5.20261203.1': {}
 
   '@cloudflare/workers-utils@0.61.0':
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       chalk: 5.3.0
       dotenv: 16.3.1
-      undici: 7.30.3
+      undici: 7.30.5
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -1338,7 +1338,7 @@ snapshots:
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       sharp: 0.35.6(@types/node@26.6.11)
-      undici: 7.30.3
+      undici: 7.30.5
       workerd: 1.20261201.1
       ws: 8.23.1
       youch: 4.1.0-beta.10
@@ -1428,7 +1428,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.3: {}
+  undici@7.30.5: {}
 
   unenv@2.0.0-rc.24:
     dependencies:
@@ -1451,7 +1451,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261201.1
       '@cloudflare/workerd-windows-64': 1.20261201.1
 
-  wrangler@4.171.0(@cloudflare/workers-types@5.20261202.1)(@types/node@26.6.11):
+  wrangler@4.171.0(@cloudflare/workers-types@5.20261203.1)(@types/node@26.6.11):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261201.1)
@@ -1463,11 +1463,11 @@ snapshots:
       esbuild: 0.28.2
       miniflare: 5.20261201.0-beta(@types/node@26.6.11)
       path-to-regexp: 6.3.0
-      undici: 7.30.3
+      undici: 7.30.5
       unenv: 2.0.0-rc.24
       workerd: 1.20261201.1
     optionalDependencies:
-      '@cloudflare/workers-types': 5.20261202.1
+      '@cloudflare/workers-types': 5.20261203.1
       fsevents: 2.3.3
     transitivePeerDependencies:
       - '@types/node'
