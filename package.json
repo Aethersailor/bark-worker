@@ -15,10 +15,10 @@
     "upstream:sync": "node scripts/sync-upstream.mjs upstream/UPSTREAM.lock.json"
   },
   "dependencies": {
-    "hono": "^5.0.2"
+    "hono": "^5.0.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261210.1",
+    "@cloudflare/workers-types": "^5.20261211.1",
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2",
     "undici": "catalog:",
