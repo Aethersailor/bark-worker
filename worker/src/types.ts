@@ -43,11 +43,11 @@ export type ParamMap = Record<string, unknown>;
 
 export interface DeviceRegistry {
   countAll(): Promise<number>;
-  deviceTokenByKey(key: string): Promise<string>;
+  deviceTokenByKey(key: string): Promise<{ deviceToken: string; deviceType: string }>;
   saveDeviceTokenByKey(
     key: string,
     token: string,
-    policy: { allowNew: boolean; maxDevices: number },
+    policy: { deviceType: string; allowNew: boolean; maxDevices: number },
   ): Promise<string>;
   deleteDeviceByKey(key: string, expectedToken?: string): Promise<boolean>;
 }
@@ -55,6 +55,7 @@ export interface DeviceRegistry {
 export interface PushMessage {
   id?: string;
   deviceKey: string;
+  deviceType?: string;
   deviceToken: string;
   title: string;
   subtitle: string;

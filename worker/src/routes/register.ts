@@ -15,6 +15,7 @@ import { RegistrationRejectedError } from "@/services/d1-device-registry";
 interface DeviceInfo {
   device_key?: unknown;
   device_token?: unknown;
+  device_type?: unknown;
   key?: unknown;
   devicetoken?: unknown;
 }
@@ -85,6 +86,10 @@ async function doRegister(c: Context, options: RegisterRouteOptions, compat: boo
 
   const deviceKey = deviceKeyValue;
   const deviceToken = deviceTokenValue;
+  const deviceType = String(deviceInfo.device_type ?? "").toLowerCase() || "ios";
+  if (deviceType !== "ios" && deviceType !== "watchos") {
+    return c.json(failed(options.deps.now(), 400, "invalid device type"), 400);
+  }
 
   if (deviceToken.length === 0) {
     return c.json(failed(options.deps.now(), 400, "device token is empty"), 400);
@@ -96,6 +101,7 @@ async function doRegister(c: Context, options: RegisterRouteOptions, compat: boo
 
   try {
     const newKey = await options.deps.registry.saveDeviceTokenByKey(deviceKey, deviceToken, {
+      deviceType,
       allowNew: options.config.registrationMode === "open",
       maxDevices: options.config.maxDevices,
     });
@@ -104,6 +110,7 @@ async function doRegister(c: Context, options: RegisterRouteOptions, compat: boo
         key: newKey,
         device_key: newKey,
         device_token: deviceToken,
+        device_type: deviceType,
       }),
       200,
     );
