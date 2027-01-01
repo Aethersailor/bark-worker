@@ -9,6 +9,7 @@ interface CountRow {
 
 interface TokenRow {
   device_token: string;
+  device_type: string;
 }
 
 export class RegistrationRejectedError extends Error {}
@@ -24,9 +25,9 @@ export class D1DeviceRegistry implements DeviceRegistry {
     return Number(row?.count ?? 0);
   }
 
-  async deviceTokenByKey(key: string): Promise<string> {
+  async deviceTokenByKey(key: string) {
     const row = await this.db
-      .prepare("SELECT device_token FROM devices WHERE device_key = ?1")
+      .prepare("SELECT device_token, device_type FROM devices WHERE device_key = ?1")
       .bind(key)
       .first<TokenRow>();
 
@@ -36,20 +37,20 @@ export class D1DeviceRegistry implements DeviceRegistry {
     if (row.device_token.length === 0) {
       throw new Error("device token invalid");
     }
-    return row.device_token;
+    return { deviceToken: row.device_token, deviceType: row.device_type };
   }
 
   async saveDeviceTokenByKey(
     key: string,
     token: string,
-    policy: { allowNew: boolean; maxDevices: number },
+    policy: { deviceType: string; allowNew: boolean; maxDevices: number },
   ): Promise<string> {
     const timestamp = this.now();
 
     if (key.length > 0) {
       const update = await this.db
-        .prepare("UPDATE devices SET device_token = ?1, updated_at = ?2 WHERE device_key = ?3")
-        .bind(token, timestamp, key)
+        .prepare("UPDATE devices SET device_token = ?1, device_type = ?4, updated_at = ?2 WHERE device_key = ?3")
+        .bind(token, timestamp, key, policy.deviceType)
         .run();
       if (update.meta.changes > 0) {
         return key;
@@ -64,12 +65,12 @@ export class D1DeviceRegistry implements DeviceRegistry {
       const generatedKey = generateDeviceKey();
       const insert = await this.db
         .prepare(
-          `INSERT INTO devices (device_key, device_token, created_at, updated_at)
-           SELECT ?1, ?2, ?3, ?3
+          `INSERT INTO devices (device_key, device_token, created_at, updated_at, device_type)
+           SELECT ?1, ?2, ?3, ?3, ?5
            WHERE (SELECT COUNT(*) FROM devices) < ?4
            ON CONFLICT(device_key) DO NOTHING`,
         )
-        .bind(generatedKey, token, timestamp, policy.maxDevices)
+        .bind(generatedKey, token, timestamp, policy.maxDevices, policy.deviceType)
         .run();
 
       if (insert.meta.changes > 0) {

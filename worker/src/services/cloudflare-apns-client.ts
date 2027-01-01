@@ -273,7 +273,7 @@ export class CloudflareApnsClient implements PushSender {
       const jwt = await this.getJwt();
       const headers: Record<string, string> = {
         authorization: `bearer ${jwt}`,
-        "apns-topic": this.config.topic,
+        "apns-topic": message.deviceType === "watchos" ? "me.fin.bark.watch" : this.config.topic,
         "apns-expiration": String(Math.floor(Date.now() / 1000) + 86400),
         "apns-push-type": isDelete ? "background" : "alert",
         "content-type": "application/json",

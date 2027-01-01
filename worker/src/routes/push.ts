@@ -163,8 +163,9 @@ export async function pushOne(params: ParamMap, options: PushRouteOptions): Prom
   }
 
   let deviceToken: string;
+  let deviceType: string;
   try {
-    deviceToken = await options.deps.registry.deviceTokenByKey(message.deviceKey);
+    ({ deviceToken, deviceType } = await options.deps.registry.deviceTokenByKey(message.deviceKey));
   } catch (error) {
     const normalized = normalizePushError(error);
 
@@ -178,6 +179,7 @@ export async function pushOne(params: ParamMap, options: PushRouteOptions): Prom
     await options.deps.pushSender.send({
       ...message,
       deviceToken,
+      deviceType,
     });
     return { code: 200 };
   } catch (error) {
