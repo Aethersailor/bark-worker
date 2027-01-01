@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "repository": "Finb/bark-server",
   "branch": "master",
-  "commit": "6322cc4020a63aa886c7905f71ae1067da47b7b0",
-  "syncedAt": "2026-12-25T03:28:35.598Z",
+  "commit": "a0ee81bd96c271cb344a1b779f30a85444a19937",
+  "syncedAt": "2027-01-01T03:30:41.154Z",
   "files": {
     "main.go": "1a8eef04413e6251d85e3ffb68f0ad56141f517944d1a74898ac357ed850e2bb",
     "router.go": "d8e7b9a099f195d18ce39e15f84fbf5e2c8e096cc01bc10e05eab2d6d78c85e3",
@@ -14,7 +14,7 @@
     "route_register.go": "b2a98247f3b7175f6cd39e9d1eef933e64e7f116527711ae04214d8401f8aa56",
     "push_test.go": "9a555fb282d002ddcc857854038648026644b8b611dc30759ab202607afc0647",
     "database/database.go": "122ae946ba3aded707165b5732616559e98d69bb32706e757d54ac8e5e51c1b8",
-    "apns/apns.go": "f4df9e1a743431f3340f64cea58a84393fc0cae68aa0c3a08e53b11f61c74fa1",
+    "apns/apns.go": "767011d8e1774e18658cdad89ba5a69698750535b248c22bb02899b373fc6ae5",
     "apns/apns_certs.go": "a6f21221c70cd7a3cddfd30aaa59a5f8ab300465f8065fb273cb1b12bce30c82",
     "docs/API_V2.md": "f35a64a08db5a1ce38fafe1b284e8b8b784339f1c827e0766dc7fcc82ae11636",
     "docs/MCP.md": "28e723f19f9ed758b848edec6038b387ac2fcf04781d68abe41ec57518e8e10d"
